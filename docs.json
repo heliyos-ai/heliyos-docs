@@ -109,7 +109,8 @@
             "pages": [
               "guides/sync-companies",
               "guides/upload-a-file",
-              "guides/run-workers-on-a-task"
+              "guides/run-workers-on-a-task",
+              "guides/google-data"
             ],
             "icon": "/icons/group-recipes.svg"
           }

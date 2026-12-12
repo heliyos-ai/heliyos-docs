@@ -166,7 +166,7 @@ components:
         properties:
           name:
             type: string
-            description: The action's name, for example `send_email` or `schedule_meeting`.
+            description: The action's name, for example `create_email_draft` or `propose_meeting`.
           callId:
             type: string
             description: Identifies this one call within the run.
@@ -413,7 +413,7 @@ operations:
           agentRef: { id: 6720a0b1c2d3e4f5a6b7c8d9, name: Account researcher }
           runId: 0f1e2d3c4b5a69788766554433221100
           taskId: 6729e1f2a3b4c5d6e7f80910
-          tool: { name: send_email, callId: call_7f3a9c2e }
+          tool: { name: create_email_draft, callId: call_7f3a9c2e }
           proposal:
             title: "Send email: Renewal terms for 2027"
             summary: Send Dana Whitfield the renewal terms discussed on Tuesday's call.

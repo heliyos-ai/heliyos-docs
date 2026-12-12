@@ -54,6 +54,7 @@ Heliyos is the AI operating system for revenue: one self-updating unified memory
 - [Sync companies from your system](https://docs.heliyos.ai/guides/sync-companies.md): Create or update companies from another system without making duplicates.
 - [Upload a file](https://docs.heliyos.ai/guides/upload-a-file.md): Attach a file to a record or add it to the knowledge base, in three calls.
 - [Run workers on a task](https://docs.heliyos.ai/guides/run-workers-on-a-task.md): Create a task, hand it to Heliyos workers, and follow the run through review.
+- [Connect, disconnect and delete Google data](https://docs.heliyos.ai/guides/google-data.md): What Heliyos does with your Gmail and Google Calendar, how to remove its access and how to have the data deleted.
 
 ## API reference: Overview
 

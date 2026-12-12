@@ -35,12 +35,12 @@ queued ──► running ──► completed
 
 ## Review keeps people in control
 
-Consequential actions, such as sending an email or changing a deal, wait for approval unless your workspace's autopilot settings allow them. The run shows `awaiting_approval` and lists what is waiting in `reviews`. A person approves or rejects in Heliyos, with the worker's evidence and reasoning next to the action. The API can list reviews and [approve or reject one](/api-reference/reviews/approve-or-reject-a-review), so give that power only to systems your team trusts to decide.
+Consequential actions wait for approval. Emails and meetings always do: a worker saves an email as a draft and a meeting as a proposal, and approving sends the email or books, moves or cancels the meeting. Deal changes wait unless your workspace's autopilot settings allow them. The run shows `awaiting_approval` and lists what is waiting in `reviews`. A person approves or rejects in Heliyos, with the worker's evidence and reasoning next to the action. The API can list reviews and [approve or reject one](/api-reference/reviews/approve-or-reject-a-review), so give that power only to systems your team trusts to decide.
 
 ## Credits
 
 Runs that call custom workers use credits. Built-in workers and the planning step are free. Check usage with [List credit usage](/api-reference/workspace/list-credit-usage). When the workspace is out of credits, starting a task run answers `409 CONFLICT`.
 
 <Warning>
-  Starting a run makes workers act in your workspace. Start with review on, and widen autopilot only after you trust a worker with a kind of action.
+  Starting a run makes workers act in your workspace. Start with review on for deal changes, and turn on autopilot for them only after you trust a worker with them. Emails and meetings always wait for a person.
 </Warning>

@@ -637,7 +637,7 @@ components:
       name:
         type: string
         description: >-
-          The action's stable snake_case name, for example `create_task` or `send_email`. For a
+          The action's stable snake_case name, for example `create_task` or `create_email_draft`. For a
           `builtin` action, this is the value you put in a worker's `toolNames`.
       label:
         type: string
@@ -671,24 +671,25 @@ components:
       integration: { $ref: "#/components/schemas/WorkerIntegrationLink" }
       risk:
         type: string
-        enum: [read, write_crm, write_deal, communicate, schedule_meeting, external, schedule, plan, confirm]
+        enum: [read, write_crm, write_deal, propose, communicate, schedule_meeting, external, schedule, plan, confirm]
         description: |
           What kind of action it is, which decides whether a call waits for a person's review:
           - `read`: reads only. Never waits.
-          - `write_crm`: writes companies, people, tasks, notes, documents, email drafts and thread or
-            meeting analysis. Applies directly, never waits. A saved email draft then waits for review
-            before it is sent.
+          - `write_crm`: writes companies, people, tasks, notes, documents and thread or meeting
+            analysis. Applies directly, never waits.
           - `write_deal`: creates or changes a deal. Waits unless autopilot approves deal changes.
-          - `communicate`: sends email. Waits unless autopilot sends email.
-          - `schedule_meeting`: books, moves or cancels a meeting. Waits unless autopilot schedules meetings.
+          - `propose`: drafts an email or proposes a meeting. The call itself never waits: it opens a
+            review, and approving that review sends the email or books, moves or cancels the meeting.
+          - `communicate`: sends a message from a custom action. Always waits for review.
+          - `schedule_meeting`: changes a calendar from a custom action. Always waits for review.
           - `external`: changes something in a connected app. Waits unless autopilot allows external
             actions (off by default).
           - `schedule`: schedules or cancels a follow-up run. Runs unless autopilot follow-ups are turned off (on by default).
           - `plan`: submits a plan. Waits only when the workspace requires plan approval.
           - `confirm`: asks a person a question or for approval. Always waits.
 
-          Even with autopilot on for a kind of action, a call waits when the worker's stated confidence
-          is below the threshold set for it (80 by default) or when it states none.
+          Even with autopilot on for deal changes or connected-app actions, a call waits when the worker's
+          stated confidence is below the threshold set for it (80 by default) or when it states none.
       review_type:
         type: string
         description: >-
@@ -1071,8 +1072,8 @@ operations:
       of starting another: it is queued while the run works, read after the decision while it waits
       for a review, and resumes it when it is paused.
 
-      **Reviews.** Consequential actions, such as sending an email or changing a deal, wait for a
-      person's approval unless the workspace's autopilot allows them. The run then shows
+      **Reviews.** Consequential actions wait for a person's approval. Emails and meetings always do;
+      deal changes do unless the workspace's autopilot allows them. The run then shows
       `awaiting_approval` and lists the reviews in `reviews`.
 
       **Credits.** Each call to a custom worker during the run spends credits once the call finishes.
@@ -1144,8 +1145,9 @@ operations:
     content: |
       <Warning>
       Ask Heliyos acts on your workspace. Depending on the request it can create and change records and
-      tasks, draft and send email, and spend credits. Consequential actions wait for approval in
-      Heliyos unless your autopilot settings allow them. Calling it twice starts the work twice.
+      tasks, draft email, propose meetings and spend credits. Emails and meetings always wait for a
+      person's approval in Heliyos, and deal changes do unless your autopilot settings allow them.
+      Calling it twice starts the work twice.
       </Warning>
 
   listWorkerRuns:
@@ -1309,7 +1311,7 @@ operations:
             summary: Contoso moved to Negotiation on Tuesday. Procurement asked for a security review.
           - seq: 2
             type: approval
-            title: send_email
+            title: create_email_draft
             status: pending
             startedAt: "2026-11-05T10:12:38.000Z"
             endedAt: null
@@ -1448,11 +1450,11 @@ operations:
       `integration.connected` says whether it is connected now; the action is listed either way.
 
       **Reviews.** `risk` decides whether a call waits for a person: reads and writes to companies,
-      people, tasks and notes apply directly; deal changes, sending email, meetings and changes in
-      connected apps wait for review unless the workspace's autopilot settings allow them, and even
-      then a call below the confidence threshold waits. `send_email` is only available to workers
-      while the workspace sends email automatically; otherwise workers draft with
-      `create_email_draft` and the draft waits for review, where approving it sends it.
+      people, tasks and notes apply directly. Workers never send email or change a calendar
+      themselves: `create_email_draft` saves a draft and `propose_meeting` proposes a meeting, and
+      each opens a review where approving sends the email or books, moves or cancels the meeting.
+      Deal changes and changes in connected apps wait for review unless the workspace's autopilot
+      settings allow them, and even then a call below the confidence threshold waits.
 
       `input` holds each action's full JSON Schema, so the response can be large.
     response:
@@ -1504,18 +1506,18 @@ operations:
             is_hidden: false
             input: { type: object }
             output: { type: object }
-          - name: schedule_meeting
-            label: Scheduled meeting
-            display_name: Schedule Meeting
-            description: "Put a meeting on the calendar and invite the guests: a one-time or a repeating event, timed or all day, with a video call link created with it unless it is in person."
-            source: action
-            is_internal: false
-            action_id: 6721b2c3d4e5f6a7b8c9d0e1
-            risk: schedule_meeting
+          - name: propose_meeting
+            label: Proposed meeting
+            display_name: null
+            description: "Propose a meeting to schedule, move or cancel. Nothing changes on the calendar until a person approves the review it opens."
+            source: builtin
+            is_internal: true
+            action_id: null
+            provider: null
+            risk: propose
             review_type: meeting_scheduled
             common: false
             is_hidden: false
-            integration: { title: Gmail, iconSrc: "https://cdn.example.com/icons/gmail.svg", connected: true }
             input: { type: object }
             output: { type: object }
     errors:
