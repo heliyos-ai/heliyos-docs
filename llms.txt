@@ -200,9 +200,9 @@ Heliyos is the AI operating system for revenue: one self-updating unified memory
 
 ## MCP server: Tools
 
-- [Tool reference](https://docs.heliyos.ai/mcp/tools/index.md): All 73 tools the Heliyos MCP server offers, by group.
+- [Tool reference](https://docs.heliyos.ai/mcp/tools/index.md): All 74 tools the Heliyos MCP server offers, by group.
 - [Records](https://docs.heliyos.ai/mcp/tools/records.md): 6 tools: heliyos_records_list, heliyos_records_get, heliyos_records_create, heliyos_records_update, heliyos_records_delete, heliyos_records_lookup.
-- [Timeline and activity](https://docs.heliyos.ai/mcp/tools/timeline-and-activity.md): 4 tools: heliyos_records_timeline, heliyos_records_events, heliyos_interactions_list, heliyos_interactions_get.
+- [Timeline and activity](https://docs.heliyos.ai/mcp/tools/timeline-and-activity.md): 5 tools: heliyos_records_timeline, heliyos_records_events, heliyos_interactions_list, heliyos_interactions_get, heliyos_interactions_transcript.
 - [Workspace, objects and fields](https://docs.heliyos.ai/mcp/tools/workspace-objects-and-fields.md): 6 tools: heliyos_organization_get, heliyos_objects_list, heliyos_objects_get, heliyos_fields_create, heliyos_fields_update, heliyos_fields_delete.
 - [Notes](https://docs.heliyos.ai/mcp/tools/notes.md): 5 tools: heliyos_notes_list, heliyos_notes_get, heliyos_notes_create, heliyos_notes_update, heliyos_notes_delete.
 - [Tasks](https://docs.heliyos.ai/mcp/tools/tasks.md): 7 tools: heliyos_tasks_list, heliyos_tasks_get, heliyos_tasks_events, heliyos_tasks_create, heliyos_tasks_update, heliyos_tasks_delete, heliyos_tasks_run.

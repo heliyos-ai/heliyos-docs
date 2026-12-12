@@ -4,6 +4,36 @@ description: "New endpoints, MCP tools and changes to the Heliyos API and MCP se
 rss: true
 ---
 
+<Update label="December 2026" description="MCP v1.1.0" tags={["MCP"]}>
+  ## Meeting transcripts, agent skills and update notices
+
+  **Meeting transcripts**
+
+  - New tool, [`heliyos_interactions_transcript`](/mcp/tools/timeline-and-activity): reads a meeting's recorded transcript, one turn at a time in order, each with its timestamp from the start of the meeting, the speaker and what was said.
+  - Nothing is cut. A page ends between turns, and a turn longer than a page is split across pages and marked, so following `next_cursor` to the end returns the whole transcript.
+  - A meeting without a stored transcript returns no turns and its `meeting_status`, so your agent can say why instead of guessing.
+  - `heliyos_interactions_get` and `heliyos_interactions_list` now return `meeting_status` and `transcript_turns` for meetings, and `key_takeaways` in `detailed`.
+
+  **Fixed**
+
+  - `next_steps` on `heliyos_interactions_get` and `heliyos_interactions_list` returns the meeting's next steps. Before, next steps saved as a list were dropped and the key takeaways were shown in their place.
+
+  **Agent skills**
+
+  - The Claude Code, Codex and Cursor plugins ship one skill per area: records, activity and meetings, notes, tasks, Scouts, reviews, ask and runs, workers, knowledge, and workspace. Each says when and how to use its tools, and your agent loads only the one the job needs. The `heliyos` skill points to them and keeps the shared rules on ids and confirmations.
+
+  **Updates**
+
+  - Install commands now run `@heliyos/heliyos-mcp@latest`, so restarting your client starts the newest release. If you set the server up earlier, add `@latest` to the package name in your client's configuration.
+  - Once a day the server checks the public npm registry for a newer version. When there is one, your agent sees a one-line notice with how to update and a link to this changelog. The check sends no key and nothing about your workspace. Turn it off with `HELIYOS_MCP_UPDATE_CHECK=0`. See [Updates](/mcp/configuration#updates).
+
+  **Also in this release**
+
+  - `heliyos_tasks_list` filters by assignee with `assignee_id`.
+  - `heliyos_triggers_list` and `heliyos_workers_tools_list` describe sources and providers with Heliyos's own names (`mailbox`, `meetings`, `connector`, `google-drive`, `onedrive`, `hubspot`, `web`, `web-research`, `builtin`).
+  - Requests to the Heliyos API no longer follow redirects, so your key is only ever sent to `HELIYOS_BASE_URL`.
+</Update>
+
 <Update label="November 2026" description="Billing status" tags={["API", "MCP"]}>
   ## Paused subscriptions
 
