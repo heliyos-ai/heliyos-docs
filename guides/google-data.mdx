@@ -1,0 +1,62 @@
+---
+title: "Connect, disconnect and delete Google data"
+description: "What Heliyos does with your Gmail and Google Calendar, how to remove its access and how to have the data deleted."
+---
+
+Heliyos connects to Gmail and Google Calendar so customer conversations and meetings show up on the right accounts. This page explains what Heliyos can do with your Google account, how to disconnect it and what happens to your data when you do.
+
+## What Heliyos does with your Google account
+
+When you connect a Google account, Heliyos asks Google for these permissions:
+
+| Permission | What Heliyos uses it for |
+|---|---|
+| Gmail (`gmail.modify`) | Reads your messages, threads and attachments to show customer conversations in the Heliyos Inbox and on account timelines. Marks an individual email read or unread when you click **Mark as read** or **Mark as unread** in the Inbox. Saves drafts to your Gmail Drafts. Sends the emails and replies you approve. |
+| Google Calendar (`calendar`) | Reads your calendars and events to show customer meetings. Creates, changes or cancels the meetings you approve. |
+| Name, email address and profile | Identifies the connected account. |
+
+A person approves every email Heliyos sends from a Google account and every meeting it creates, changes or cancels. Heliyos never archives or deletes your mail, and never shares or deletes your calendars.
+
+The emails and meetings synced from your account are visible to your Heliyos workspace. Our AI providers process this content to summarize and draft for you. They do not train on it, and Heliyos does not use Google user data to train generalized AI models.
+
+### Meeting notetaker
+
+For video meetings on your calendar, your organization's notetaker (shown as "<Organization name> Notetaker") asks to join. It waits in the lobby and records only after the meeting host admits it. If the host does not admit it, nothing is recorded.
+
+## Connect a Google account
+
+<Steps>
+  <Step title="Open Integrations">
+    In Heliyos, go to **Settings** > **Integrations** and choose **Gmail**.
+  </Step>
+  <Step title="Review what Heliyos will access">
+    Click **Continue with Google**. Heliyos shows what it will be able to do with your account. Click **Agree and continue to Google** to go on, or **Cancel** to stop. Nothing is connected until you agree.
+  </Step>
+  <Step title="Grant access on Google's screen">
+    Choose your account and leave every box ticked. If you untick one, Heliyos asks you to reconnect, because the Inbox, drafts and meetings need both Gmail and Google Calendar.
+  </Step>
+</Steps>
+
+## Disconnect a Google account
+
+<Steps>
+  <Step title="Remove the account in Heliyos">
+    Go to **Settings** > **Integrations**, open the connected Google account and click **Remove account**. Heliyos revokes its access to your Google account straight away and stops syncing.
+  </Step>
+  <Step title="Synced data stays in your workspace">
+    Emails, attachments, calendar events, meeting recordings and transcripts already synced from that account stay in your organization's workspace, so your team keeps the customer history it relies on. Scheduled notetaker visits stop because Heliyos can no longer read the calendar.
+  </Step>
+</Steps>
+
+You can also remove Heliyos's access from Google: open [your Google Account connections](https://myaccount.google.com/connections), choose Heliyos and remove access. Heliyos stops syncing straight away.
+
+## Delete synced Google data
+
+To have the data synced from a Google account deleted, the person who connected the account or your organization's admin can email [privacy@heliyos.ai](mailto:privacy@heliyos.ai). Tell us the Google account's email address. To delete your whole workspace, your organization's admin emails the same address from their work account.
+
+We delete the data from our systems within 7 working days and confirm by email when it is done. Backups that still contain it expire on their normal schedule.
+
+## More information
+
+- [Privacy policy](https://www.heliyos.ai/privacy#google-user-data), including how Heliyos uses Google user data.
+- Heliyos's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.

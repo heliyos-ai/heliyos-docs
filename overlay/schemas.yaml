@@ -333,7 +333,7 @@ x-field-body:
     description: An icon name from the web app's icon set.
   description: &fieldDescription
     type: string
-    description: What the field holds. Shown in the web app and read by workers.
+    description: What the field holds. Shown in the web app and read by workers. May be empty.
   isAIEnabled: &fieldIsAIEnabled
     type: boolean
     description: >-
@@ -343,6 +343,14 @@ x-field-body:
   isHiddenField: &fieldIsHidden
     type: boolean
     description: true hides the field from table views by default. Default false.
+  isReadOnly: &fieldIsReadOnly
+    type: boolean
+    description: >-
+      true shows the field as read-only in the web app, as for an attribute shown from a related
+      object (for example People email on a deal). The API does not enforce it. Default false.
+  isVisibleOnlyInPage: &fieldIsVisibleOnlyInPage
+    type: boolean
+    description: true shows the field only on the record page, not in tables. Default false.
   required: &fieldRequired
     type: boolean
     description: >-
@@ -639,7 +647,8 @@ operations:
     summary: Create a field
     description: |
       Adds a field to an object (base schema). Every existing record gets an empty value for the new
-      field. The response is the new field, not the whole object.
+      field, except for a field shown from a related object (see `relationshipSchemaId`). The
+      response is the new field, not the whole object.
 
 
       `type.type` decides what records can store. Send the `type` object shown, as the web app does.
@@ -668,6 +677,11 @@ operations:
       not check them against `settings.selectOptions`. Relationship fields are best created in the web
       app, which sets up both sides of the link; this endpoint stores the configuration on this object
       only. `file` fields cannot be created through the API.
+
+
+      A property sent as `null` counts as left out. Properties the API does not take, such as `id`,
+      `hasAccess` or `metadata` from Get an object, are ignored. A field copied from another object
+      still needs a `name` that is new on this one (see the warning).
 
 
       With `isAIEnabled: true` and an `aiPrompt`, workers fill the field. Send `runImmediately: true`
@@ -702,6 +716,13 @@ operations:
               do not work in filters and updates, so avoid them. Must be new on the object (see the warning).
             example: partner_tier
           type: *fieldType
+          relationshipSchemaId:
+            type: string
+            description: >-
+              For a field shown from a related object, the id of that object, as the web app sends
+              when you add, for example, People email to deals (`name` is then `people.email`). The
+              value is read from the linked records, so no record is written and every record keeps
+              its data. Not stored on the field.
           displayName: *fieldDisplayName
           sequence:
             type: number
@@ -713,6 +734,8 @@ operations:
           description: *fieldDescription
           isAIEnabled: *fieldIsAIEnabled
           isHiddenField: *fieldIsHidden
+          isReadOnly: *fieldIsReadOnly
+          isVisibleOnlyInPage: *fieldIsVisibleOnlyInPage
           required: *fieldRequired
           unique: *fieldUnique
           aiPrompt: *fieldAiPrompt
@@ -797,7 +820,8 @@ operations:
       Changes one field of an object (base schema). Send at least one property; properties you leave
       out are kept. Each property you send replaces the stored one completely: `settings`, `type`,
       `permissions`, `validation`, `aiPrompt` and `default` are not merged, so send the whole object.
-      The response is the whole object with all of its fields.
+      A property sent as `null` counts as left out: the stored value is kept, not cleared. The
+      response is the whole object with all of its fields.
 
 
       | Change | Effect on records |
@@ -847,6 +871,8 @@ operations:
           description: *fieldDescription
           isAIEnabled: *fieldIsAIEnabled
           isHiddenField: *fieldIsHidden
+          isReadOnly: *fieldIsReadOnly
+          isVisibleOnlyInPage: *fieldIsVisibleOnlyInPage
           required: *fieldRequired
           unique: *fieldUnique
           aiPrompt: *fieldAiPrompt

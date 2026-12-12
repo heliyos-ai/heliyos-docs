@@ -557,10 +557,11 @@ operations:
       call when the run starts, nothing starts and the call answers 409. Actions the workers take (for
       example enrichment) can use credits of their own.
 
-      **Reviews.** Workers write companies, people, tasks, notes and email drafts directly. Deal changes,
-      sending email, booking meetings, actions in connected apps and anything a worker asks you to decide
-      wait for a person's review unless the workspace's autopilot settings allow them, and even then a call
-      below the confidence threshold still waits. While an action waits, the run's status is `awaiting_approval`.
+      **Reviews.** Workers write companies, people, tasks and notes directly. Emails are saved as drafts
+      and meetings as proposals, and each always waits for a person's review: approving sends the email or
+      books, moves or cancels the meeting. Deal changes, actions in connected apps and anything a worker
+      asks you to decide wait for review too, unless the workspace's autopilot settings allow deal changes or
+      connected-app actions, and even then a call below the confidence threshold still waits. While an action waits, the run's status is `awaiting_approval`.
 
       **Idempotency.** Calling again while a run is open returns that run. The check is not atomic, so two
       calls at the same moment can start two runs.
@@ -580,4 +581,4 @@ operations:
       "409": "CONFLICT: the workers did not start, for example because the workspace is out of credits. The message gives the reason. The task is put back as it was."
       "502": "The workers could not be reached. Nothing started and the task is put back as it was. Try again."
     content: |
-      <Warning>This starts workers that act on your data and can spend credits. Writes to companies, people, tasks and notes apply without review; deal changes, emails, meetings and actions in connected apps wait for review unless your autopilot settings allow them.</Warning>
+      <Warning>This starts workers that act on your data and can spend credits. Writes to companies, people, tasks and notes apply without review. Emails and meetings always wait for review; deal changes and actions in connected apps wait unless your autopilot settings allow them.</Warning>

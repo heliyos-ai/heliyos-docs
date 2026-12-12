@@ -1272,6 +1272,11 @@
                     "additionalProperties": false,
                     "description": "The field's type. `type.type` is required; send the rest as the web app does (see the field types table)."
                   },
+                  "relationshipSchemaId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "description": "For a field shown from a related object, the id of that object, as the web app sends when you add, for example, People email to deals (`name` is then `people.email`). The value is read from the linked records, so no record is written and every record keeps its data. Not stored on the field."
+                  },
                   "displayName": {
                     "type": "string",
                     "description": "The label shown in the web app, for example `Contract value`. May be empty."
@@ -1288,7 +1293,7 @@
                   },
                   "description": {
                     "type": "string",
-                    "description": "What the field holds. Shown in the web app and read by workers."
+                    "description": "What the field holds. Shown in the web app and read by workers. May be empty."
                   },
                   "isAIEnabled": {
                     "type": "boolean",
@@ -1297,6 +1302,14 @@
                   "isHiddenField": {
                     "type": "boolean",
                     "description": "true hides the field from table views by default. Default false."
+                  },
+                  "isReadOnly": {
+                    "type": "boolean",
+                    "description": "true shows the field as read-only in the web app, as for an attribute shown from a related object (for example People email on a deal). The API does not enforce it. Default false."
+                  },
+                  "isVisibleOnlyInPage": {
+                    "type": "boolean",
+                    "description": "true shows the field only on the record page, not in tables. Default false."
                   },
                   "required": {
                     "type": "boolean",
@@ -1686,7 +1699,7 @@
           }
         },
         "summary": "Create a field",
-        "description": "Adds a field to an object (base schema). Every existing record gets an empty value for the new\nfield. The response is the new field, not the whole object.\n\n\n`type.type` decides what records can store. Send the `type` object shown, as the web app does.\nEvery type also accepts `\"\"` or `null` as no value.\n\n| `type.type` | Records store | Send as `type` | Extra configuration |\n|---|---|---|---|\n| `text` | A string, trimmed. | `{\"type\":\"text\",\"enum\":[\"text\",\"richText\"]}` | None |\n| `richText` | A string of formatted text. | `{\"type\":\"richText\",\"enum\":[\"richText\",\"text\"]}` | None |\n| `number` | A number. | `{\"type\":\"number\",\"enum\":[\"number\"]}` | `settings.abbreviateNumber` |\n| `currency` | A number, the amount. | `{\"type\":\"currency\",\"enum\":[\"number\"]}` | `settings.currencyOptions`, `settings.abbreviateNumber` |\n| `rating` | A number. The web app shows 1 to 5 stars; the API does not limit it. | `{\"type\":\"rating\",\"enum\":[\"number\"]}` | None |\n| `checkbox` | `true` or `false`. | `{\"type\":\"checkbox\",\"enum\":[\"boolean\"]}` | None |\n| `date` | A date, sent as an ISO 8601 string. | `{\"type\":\"date\",\"enum\":[\"date\",\"timestamp\"]}` | None |\n| `timestamp` | A date and time, sent as an ISO 8601 string. | `{\"type\":\"timestamp\",\"enum\":[\"timestamp\",\"date\"]}` | None |\n| `select` | One string. | `{\"type\":\"select\",\"enum\":[\"select\"]}` | `settings.selectOptions` |\n| `multiSelect` | An array of strings. | `{\"type\":\"multiSelect\",\"enum\":[\"multiSelect\"]}` | `settings.selectOptions` |\n| `url` | A URL. Must parse as a URI. | `{\"type\":\"url\",\"enum\":[\"text\"]}` | None |\n| `email` | An email address. Must be valid. | `{\"type\":\"email\",\"enum\":[\"text\"]}` | None |\n| `phone` | A string. The format is not checked. | `{\"type\":\"phone\",\"enum\":[\"text\"]}` | None |\n| `user` | An array of workspace members. The web app stores `{ \"id\", \"name\", \"email\" }` per member, `id` being the user id. | `{\"type\":\"user\",\"enum\":[\"user\"]}` | None |\n| `image` | An object. | `{\"type\":\"image\",\"enum\":[\"text\"]}` | None |\n| `relationship` | Links to records of another object. | `{\"type\":\"relationship\",\"enum\":[\"relationship\"], ...}` | `type.relationshipSchemaId`, `type.relationshipConfig` |\n\nRecord writes check a `select` value is a string and a `multiSelect` value is an array; they do\nnot check them against `settings.selectOptions`. Relationship fields are best created in the web\napp, which sets up both sides of the link; this endpoint stores the configuration on this object\nonly. `file` fields cannot be created through the API.\n\n\nWith `isAIEnabled: true` and an `aiPrompt`, workers fill the field. Send `runImmediately: true`\nto start filling every record of the object straight away. That run uses credits for each\nrecord it processes.\n\n\nSee Update a field for what can change after creation\nand what each change does to stored values.",
+        "description": "Adds a field to an object (base schema). Every existing record gets an empty value for the new\nfield, except for a field shown from a related object (see `relationshipSchemaId`). The\nresponse is the new field, not the whole object.\n\n\n`type.type` decides what records can store. Send the `type` object shown, as the web app does.\nEvery type also accepts `\"\"` or `null` as no value.\n\n| `type.type` | Records store | Send as `type` | Extra configuration |\n|---|---|---|---|\n| `text` | A string, trimmed. | `{\"type\":\"text\",\"enum\":[\"text\",\"richText\"]}` | None |\n| `richText` | A string of formatted text. | `{\"type\":\"richText\",\"enum\":[\"richText\",\"text\"]}` | None |\n| `number` | A number. | `{\"type\":\"number\",\"enum\":[\"number\"]}` | `settings.abbreviateNumber` |\n| `currency` | A number, the amount. | `{\"type\":\"currency\",\"enum\":[\"number\"]}` | `settings.currencyOptions`, `settings.abbreviateNumber` |\n| `rating` | A number. The web app shows 1 to 5 stars; the API does not limit it. | `{\"type\":\"rating\",\"enum\":[\"number\"]}` | None |\n| `checkbox` | `true` or `false`. | `{\"type\":\"checkbox\",\"enum\":[\"boolean\"]}` | None |\n| `date` | A date, sent as an ISO 8601 string. | `{\"type\":\"date\",\"enum\":[\"date\",\"timestamp\"]}` | None |\n| `timestamp` | A date and time, sent as an ISO 8601 string. | `{\"type\":\"timestamp\",\"enum\":[\"timestamp\",\"date\"]}` | None |\n| `select` | One string. | `{\"type\":\"select\",\"enum\":[\"select\"]}` | `settings.selectOptions` |\n| `multiSelect` | An array of strings. | `{\"type\":\"multiSelect\",\"enum\":[\"multiSelect\"]}` | `settings.selectOptions` |\n| `url` | A URL. Must parse as a URI. | `{\"type\":\"url\",\"enum\":[\"text\"]}` | None |\n| `email` | An email address. Must be valid. | `{\"type\":\"email\",\"enum\":[\"text\"]}` | None |\n| `phone` | A string. The format is not checked. | `{\"type\":\"phone\",\"enum\":[\"text\"]}` | None |\n| `user` | An array of workspace members. The web app stores `{ \"id\", \"name\", \"email\" }` per member, `id` being the user id. | `{\"type\":\"user\",\"enum\":[\"user\"]}` | None |\n| `image` | An object. | `{\"type\":\"image\",\"enum\":[\"text\"]}` | None |\n| `relationship` | Links to records of another object. | `{\"type\":\"relationship\",\"enum\":[\"relationship\"], ...}` | `type.relationshipSchemaId`, `type.relationshipConfig` |\n\nRecord writes check a `select` value is a string and a `multiSelect` value is an array; they do\nnot check them against `settings.selectOptions`. Relationship fields are best created in the web\napp, which sets up both sides of the link; this endpoint stores the configuration on this object\nonly. `file` fields cannot be created through the API.\n\n\nA property sent as `null` counts as left out. Properties the API does not take, such as `id`,\n`hasAccess` or `metadata` from Get an object, are ignored. A field copied from another object\nstill needs a `name` that is new on this one (see the warning).\n\n\nWith `isAIEnabled: true` and an `aiPrompt`, workers fill the field. Send `runImmediately: true`\nto start filling every record of the object straight away. That run uses credits for each\nrecord it processes.\n\n\nSee Update a field for what can change after creation\nand what each change does to stored values.",
         "x-mint": {
           "href": "/api-reference/schemas/create-a-field",
           "metadata": {},
@@ -2078,7 +2091,7 @@
                   },
                   "description": {
                     "type": "string",
-                    "description": "What the field holds. Shown in the web app and read by workers."
+                    "description": "What the field holds. Shown in the web app and read by workers. May be empty."
                   },
                   "isAIEnabled": {
                     "type": "boolean",
@@ -2087,6 +2100,14 @@
                   "isHiddenField": {
                     "type": "boolean",
                     "description": "true hides the field from table views by default. Default false."
+                  },
+                  "isReadOnly": {
+                    "type": "boolean",
+                    "description": "true shows the field as read-only in the web app, as for an attribute shown from a related object (for example People email on a deal). The API does not enforce it. Default false."
+                  },
+                  "isVisibleOnlyInPage": {
+                    "type": "boolean",
+                    "description": "true shows the field only on the record page, not in tables. Default false."
                   },
                   "required": {
                     "type": "boolean",
@@ -2352,7 +2373,7 @@
           }
         },
         "summary": "Update a field",
-        "description": "Changes one field of an object (base schema). Send at least one property; properties you leave\nout are kept. Each property you send replaces the stored one completely: `settings`, `type`,\n`permissions`, `validation`, `aiPrompt` and `default` are not merged, so send the whole object.\nThe response is the whole object with all of its fields.\n\n\n| Change | Effect on records |\n|---|---|\n| `displayName`, `description`, `icon`, `isHiddenField`, `unique` | Display only. |\n| `required`, `validation` | Apply to later record writes. Stored values are not re-checked. |\n| `settings.selectOptions` | Replaces the options. Records holding a removed option keep it. On a board's lane field, lanes are added and removed to match. |\n| `settings` (any key) | Replaces all settings: include the keys you want to keep. |\n| `sequence` | Moves the field to that position (starting at 1); the fields in between shift by one. |\n| `isAIEnabled` | Turns the AI column on or off and resets each record's AI status. Stored values are kept. |\n| `type` | Refused with 400 while any record of the object holds a value for the field, including the empty value every record gets when a field is added. When accepted, stored values are not converted. |\n| `name` (the key) | Values are not moved. See the warning. |\n| `permissions` | Replaces who may view and edit the field. |",
+        "description": "Changes one field of an object (base schema). Send at least one property; properties you leave\nout are kept. Each property you send replaces the stored one completely: `settings`, `type`,\n`permissions`, `validation`, `aiPrompt` and `default` are not merged, so send the whole object.\nA property sent as `null` counts as left out: the stored value is kept, not cleared. The\nresponse is the whole object with all of its fields.\n\n\n| Change | Effect on records |\n|---|---|\n| `displayName`, `description`, `icon`, `isHiddenField`, `unique` | Display only. |\n| `required`, `validation` | Apply to later record writes. Stored values are not re-checked. |\n| `settings.selectOptions` | Replaces the options. Records holding a removed option keep it. On a board's lane field, lanes are added and removed to match. |\n| `settings` (any key) | Replaces all settings: include the keys you want to keep. |\n| `sequence` | Moves the field to that position (starting at 1); the fields in between shift by one. |\n| `isAIEnabled` | Turns the AI column on or off and resets each record's AI status. Stored values are kept. |\n| `type` | Refused with 400 while any record of the object holds a value for the field, including the empty value every record gets when a field is added. When accepted, stored values are not converted. |\n| `name` (the key) | Values are not moved. See the warning. |\n| `permissions` | Replaces who may view and edit the field. |",
         "x-mint": {
           "href": "/api-reference/schemas/update-a-field",
           "metadata": {},
@@ -6593,11 +6614,11 @@
           }
         },
         "summary": "Run workers on a task",
-        "description": "Starts Heliyos workers on a task now, the same as pressing Play on the task. The call takes no body.\n\nWhat it does, in order:\n1. Clears the task's paused flag and, unless the task is `completed` or `cancelled`, moves it to\n   `in_progress` (and sets `isFinished` to false).\n2. Looks for a run already open on the task (`queued`, `running`, `paused`, `awaiting_approval` or\n   `waiting`). If there is one, it is returned with `triggered: false` and no new run starts. A\n   `queued` or `running` run that has written nothing for 20 minutes is treated as dead and does not count.\n3. Otherwise starts a new run with `triggered: true` and status `queued`. The run starts even when no\n   worker subscribes to new tasks, and it cancels any wake-up a worker had scheduled for the task.\n\nThe call returns as soon as the run is queued. Follow it with `GET /v1/platform/workers/runs/{id}`\nusing `orchestratorRunId`.\n\n**Credits.** Each time the run calls one of your custom workers, the workspace is charged a fixed\nnumber of credits; Heliyos's built-in workers are free. If the workspace cannot cover a custom worker\ncall when the run starts, nothing starts and the call answers 409. Actions the workers take (for\nexample enrichment) can use credits of their own.\n\n**Reviews.** Workers write companies, people, tasks, notes and email drafts directly. Deal changes,\nsending email, booking meetings, actions in connected apps and anything a worker asks you to decide\nwait for a person's review unless the workspace's autopilot settings allow them, and even then a call\nbelow the confidence threshold still waits. While an action waits, the run's status is `awaiting_approval`.\n\n**Idempotency.** Calling again while a run is open returns that run. The check is not atomic, so two\ncalls at the same moment can start two runs.",
+        "description": "Starts Heliyos workers on a task now, the same as pressing Play on the task. The call takes no body.\n\nWhat it does, in order:\n1. Clears the task's paused flag and, unless the task is `completed` or `cancelled`, moves it to\n   `in_progress` (and sets `isFinished` to false).\n2. Looks for a run already open on the task (`queued`, `running`, `paused`, `awaiting_approval` or\n   `waiting`). If there is one, it is returned with `triggered: false` and no new run starts. A\n   `queued` or `running` run that has written nothing for 20 minutes is treated as dead and does not count.\n3. Otherwise starts a new run with `triggered: true` and status `queued`. The run starts even when no\n   worker subscribes to new tasks, and it cancels any wake-up a worker had scheduled for the task.\n\nThe call returns as soon as the run is queued. Follow it with `GET /v1/platform/workers/runs/{id}`\nusing `orchestratorRunId`.\n\n**Credits.** Each time the run calls one of your custom workers, the workspace is charged a fixed\nnumber of credits; Heliyos's built-in workers are free. If the workspace cannot cover a custom worker\ncall when the run starts, nothing starts and the call answers 409. Actions the workers take (for\nexample enrichment) can use credits of their own.\n\n**Reviews.** Workers write companies, people, tasks and notes directly. Emails are saved as drafts\nand meetings as proposals, and each always waits for a person's review: approving sends the email or\nbooks, moves or cancels the meeting. Deal changes, actions in connected apps and anything a worker\nasks you to decide wait for review too, unless the workspace's autopilot settings allow deal changes or\nconnected-app actions, and even then a call below the confidence threshold still waits. While an action waits, the run's status is `awaiting_approval`.\n\n**Idempotency.** Calling again while a run is open returns that run. The check is not atomic, so two\ncalls at the same moment can start two runs.",
         "x-mint": {
           "href": "/api-reference/tasks/run-workers-on-a-task",
           "metadata": {},
-          "content": "<Warning>This starts workers that act on your data and can spend credits. Writes to companies, people, tasks and notes apply without review; deal changes, emails, meetings and actions in connected apps wait for review unless your autopilot settings allow them.</Warning>\n\n<Info>In the Heliyos MCP server: [`heliyos_tasks_run`](/mcp/tools/tasks#heliyos-tasks-run).</Info>"
+          "content": "<Warning>This starts workers that act on your data and can spend credits. Writes to companies, people, tasks and notes apply without review. Emails and meetings always wait for review; deal changes and actions in connected apps wait unless your autopilot settings allow them.</Warning>\n\n<Info>In the Heliyos MCP server: [`heliyos_tasks_run`](/mcp/tools/tasks#heliyos-tasks-run).</Info>"
         }
       }
     },
@@ -7871,13 +7892,13 @@
           }
         },
         "summary": "Ask Heliyos",
-        "description": "Sends a message to Heliyos, the same as typing it into Ask Heliyos in the app. Heliyos reads the\nworkspace, plans, and calls workers to do the work. It can answer a question (\"summarise what\nchanged with Contoso this week\") or carry out a job (\"draft a follow-up to the Fabrikam thread\").\n\n**What it returns.** The call starts a run and answers with `runId`, `status` and `threadId`.\nWith `wait` above 0 it holds the request for up to that many seconds until the run settles:\nfinishes, or stops to wait on a person or a schedule. If the run completes in time, `output`\ncarries the reply. Otherwise follow the run:\n\n1. Call **Get a run** with the `runId` and `wait=30`. Repeat while\n   `status` is `queued` or `running`.\n2. When `status` is `completed`, read `output.response`. On `failed`, read `error` with\n   `include=detail`.\n3. When `status` is `awaiting_approval`, `paused`, `waiting` or `scheduled`, polling will not\n   move it. A person has to act in Heliyos (Review), or the scheduled time has to come.\n\n**List runs** with `threadId` returns every run of a conversation.\n\n**Conversations.** Leave `threadId` out to start a new conversation; Heliyos returns its id.\nSend it back to continue. If the thread's run is still open, your message joins that run instead\nof starting another: it is queued while the run works, read after the decision while it waits\nfor a review, and resumes it when it is paused.\n\n**Reviews.** Consequential actions, such as sending an email or changing a deal, wait for a\nperson's approval unless the workspace's autopilot allows them. The run then shows\n`awaiting_approval` and lists the reviews in `reviews`.\n\n**Credits.** Each call to a custom worker during the run spends credits once the call finishes.\nDefault workers and Heliyos's own reasoning are free. Tools the run uses can spend credits too,\nfor example company enrichment. The run's total is in `usage.credits` on **Get a run**, and each\ncharge is in **List credit usage** under `worker_run`.\n\n**Timeouts.** `wait` is at most 90 seconds; set your HTTP client's timeout above it (120 seconds\nis safe). A run has no fixed time limit and keeps working after the call returns. If you\ndisconnect early, the run is not affected.\n\nEvery call starts or continues work: calling twice with the same message runs it twice.",
+        "description": "Sends a message to Heliyos, the same as typing it into Ask Heliyos in the app. Heliyos reads the\nworkspace, plans, and calls workers to do the work. It can answer a question (\"summarise what\nchanged with Contoso this week\") or carry out a job (\"draft a follow-up to the Fabrikam thread\").\n\n**What it returns.** The call starts a run and answers with `runId`, `status` and `threadId`.\nWith `wait` above 0 it holds the request for up to that many seconds until the run settles:\nfinishes, or stops to wait on a person or a schedule. If the run completes in time, `output`\ncarries the reply. Otherwise follow the run:\n\n1. Call **Get a run** with the `runId` and `wait=30`. Repeat while\n   `status` is `queued` or `running`.\n2. When `status` is `completed`, read `output.response`. On `failed`, read `error` with\n   `include=detail`.\n3. When `status` is `awaiting_approval`, `paused`, `waiting` or `scheduled`, polling will not\n   move it. A person has to act in Heliyos (Review), or the scheduled time has to come.\n\n**List runs** with `threadId` returns every run of a conversation.\n\n**Conversations.** Leave `threadId` out to start a new conversation; Heliyos returns its id.\nSend it back to continue. If the thread's run is still open, your message joins that run instead\nof starting another: it is queued while the run works, read after the decision while it waits\nfor a review, and resumes it when it is paused.\n\n**Reviews.** Consequential actions wait for a person's approval. Emails and meetings always do;\ndeal changes do unless the workspace's autopilot allows them. The run then shows\n`awaiting_approval` and lists the reviews in `reviews`.\n\n**Credits.** Each call to a custom worker during the run spends credits once the call finishes.\nDefault workers and Heliyos's own reasoning are free. Tools the run uses can spend credits too,\nfor example company enrichment. The run's total is in `usage.credits` on **Get a run**, and each\ncharge is in **List credit usage** under `worker_run`.\n\n**Timeouts.** `wait` is at most 90 seconds; set your HTTP client's timeout above it (120 seconds\nis safe). A run has no fixed time limit and keeps working after the call returns. If you\ndisconnect early, the run is not affected.\n\nEvery call starts or continues work: calling twice with the same message runs it twice.",
         "x-mint": {
           "href": "/api-reference/workers-and-runs/ask-heliyos",
           "metadata": {
             "sidebarTitle": "Ask Heliyos"
           },
-          "content": "<Warning>\nAsk Heliyos acts on your workspace. Depending on the request it can create and change records and\ntasks, draft and send email, and spend credits. Consequential actions wait for approval in\nHeliyos unless your autopilot settings allow them. Calling it twice starts the work twice.\n</Warning>\n\n<Info>In the Heliyos MCP server: [`heliyos_ask`](/mcp/tools/ask-runs-and-reviews#heliyos-ask).</Info>"
+          "content": "<Warning>\nAsk Heliyos acts on your workspace. Depending on the request it can create and change records and\ntasks, draft email, propose meetings and spend credits. Emails and meetings always wait for a\nperson's approval in Heliyos, and deal changes do unless your autopilot settings allow them.\nCalling it twice starts the work twice.\n</Warning>\n\n<Info>In the Heliyos MCP server: [`heliyos_ask`](/mcp/tools/ask-runs-and-reviews#heliyos-ask).</Info>"
         }
       }
     },
@@ -8399,7 +8420,7 @@
                       {
                         "seq": 2,
                         "type": "approval",
-                        "title": "send_email",
+                        "title": "create_email_draft",
                         "status": "pending",
                         "startedAt": "2026-11-05T10:12:38.000Z",
                         "endedAt": null,
@@ -8810,22 +8831,18 @@
                         }
                       },
                       {
-                        "name": "schedule_meeting",
-                        "label": "Scheduled meeting",
-                        "display_name": "Schedule Meeting",
-                        "description": "Put a meeting on the calendar and invite the guests: a one-time or a repeating event, timed or all day, with a video call link created with it unless it is in person.",
-                        "source": "action",
-                        "is_internal": false,
-                        "action_id": "6721b2c3d4e5f6a7b8c9d0e1",
-                        "risk": "schedule_meeting",
+                        "name": "propose_meeting",
+                        "label": "Proposed meeting",
+                        "display_name": null,
+                        "description": "Propose a meeting to schedule, move or cancel. Nothing changes on the calendar until a person approves the review it opens.",
+                        "source": "builtin",
+                        "is_internal": true,
+                        "action_id": null,
+                        "provider": null,
+                        "risk": "propose",
                         "review_type": "meeting_scheduled",
                         "common": false,
                         "is_hidden": false,
-                        "integration": {
-                          "title": "Gmail",
-                          "iconSrc": "https://cdn.example.com/icons/gmail.svg",
-                          "connected": true
-                        },
                         "input": {
                           "type": "object"
                         },
@@ -8891,7 +8908,7 @@
           }
         },
         "summary": "List actions",
-        "description": "Returns every action a worker in this workspace can take. The API calls them tools. Use it to\nfill `toolNames` and `actionIds` on **Create a worker** and **Update a worker**. The whole list\ncomes back in one response; it is not paged.\n\n**Two sources.**\n- `builtin`: Heliyos's own actions, the same in every workspace. Put the `name` in the worker's\n  `toolNames`.\n- `action`: your workspace's actions, performed by a connected app, such as sending email or\n  booking meetings through the connected mailbox, or working with files in connected storage.\n  Put the `action_id` in the worker's `actionIds`.\n\n**What a worker gets.** A worker can use every action with `common: true`, plus the `builtin`\nactions named in `toolNames` and the actions in `actionIds`. A name in `toolNames` that is not\nin this list is saved but ignored when the worker runs. Each id in `actionIds` must be an action\nof this workspace (404 otherwise). Leave out actions with `is_hidden: true`.\n\n**Connected apps.** An action with an `integration` needs that app connected to work.\n`integration.connected` says whether it is connected now; the action is listed either way.\n\n**Reviews.** `risk` decides whether a call waits for a person: reads and writes to companies,\npeople, tasks and notes apply directly; deal changes, sending email, meetings and changes in\nconnected apps wait for review unless the workspace's autopilot settings allow them, and even\nthen a call below the confidence threshold waits. `send_email` is only available to workers\nwhile the workspace sends email automatically; otherwise workers draft with\n`create_email_draft` and the draft waits for review, where approving it sends it.\n\n`input` holds each action's full JSON Schema, so the response can be large.",
+        "description": "Returns every action a worker in this workspace can take. The API calls them tools. Use it to\nfill `toolNames` and `actionIds` on **Create a worker** and **Update a worker**. The whole list\ncomes back in one response; it is not paged.\n\n**Two sources.**\n- `builtin`: Heliyos's own actions, the same in every workspace. Put the `name` in the worker's\n  `toolNames`.\n- `action`: your workspace's actions, performed by a connected app, such as sending email or\n  booking meetings through the connected mailbox, or working with files in connected storage.\n  Put the `action_id` in the worker's `actionIds`.\n\n**What a worker gets.** A worker can use every action with `common: true`, plus the `builtin`\nactions named in `toolNames` and the actions in `actionIds`. A name in `toolNames` that is not\nin this list is saved but ignored when the worker runs. Each id in `actionIds` must be an action\nof this workspace (404 otherwise). Leave out actions with `is_hidden: true`.\n\n**Connected apps.** An action with an `integration` needs that app connected to work.\n`integration.connected` says whether it is connected now; the action is listed either way.\n\n**Reviews.** `risk` decides whether a call waits for a person: reads and writes to companies,\npeople, tasks and notes apply directly. Workers never send email or change a calendar\nthemselves: `create_email_draft` saves a draft and `propose_meeting` proposes a meeting, and\neach opens a review where approving sends the email or books, moves or cancels the meeting.\nDeal changes and changes in connected apps wait for review unless the workspace's autopilot\nsettings allow them, and even then a call below the confidence threshold waits.\n\n`input` holds each action's full JSON Schema, so the response can be large.",
         "x-mint": {
           "href": "/api-reference/workers-and-runs/list-actions",
           "metadata": {},
@@ -9089,7 +9106,7 @@
                       "runId": "0f1e2d3c4b5a69788766554433221100",
                       "taskId": "6729e1f2a3b4c5d6e7f80910",
                       "tool": {
-                        "name": "send_email",
+                        "name": "create_email_draft",
                         "callId": "call_7f3a9c2e"
                       },
                       "proposal": {
@@ -18442,7 +18459,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "description": "The action's stable snake_case name, for example `create_task` or `send_email`. For a `builtin` action, this is the value you put in a worker's `toolNames`."
+            "description": "The action's stable snake_case name, for example `create_task` or `create_email_draft`. For a `builtin` action, this is the value you put in a worker's `toolNames`."
           },
           "label": {
             "type": "string",
@@ -18488,6 +18505,7 @@
               "read",
               "write_crm",
               "write_deal",
+              "propose",
               "communicate",
               "schedule_meeting",
               "external",
@@ -18495,7 +18513,7 @@
               "plan",
               "confirm"
             ],
-            "description": "What kind of action it is, which decides whether a call waits for a person's review:\n- `read`: reads only. Never waits.\n- `write_crm`: writes companies, people, tasks, notes, documents, email drafts and thread or\n  meeting analysis. Applies directly, never waits. A saved email draft then waits for review\n  before it is sent.\n- `write_deal`: creates or changes a deal. Waits unless autopilot approves deal changes.\n- `communicate`: sends email. Waits unless autopilot sends email.\n- `schedule_meeting`: books, moves or cancels a meeting. Waits unless autopilot schedules meetings.\n- `external`: changes something in a connected app. Waits unless autopilot allows external\n  actions (off by default).\n- `schedule`: schedules or cancels a follow-up run. Runs unless autopilot follow-ups are turned off (on by default).\n- `plan`: submits a plan. Waits only when the workspace requires plan approval.\n- `confirm`: asks a person a question or for approval. Always waits.\n\nEven with autopilot on for a kind of action, a call waits when the worker's stated confidence\nis below the threshold set for it (80 by default) or when it states none.\n"
+            "description": "What kind of action it is, which decides whether a call waits for a person's review:\n- `read`: reads only. Never waits.\n- `write_crm`: writes companies, people, tasks, notes, documents and thread or meeting\n  analysis. Applies directly, never waits.\n- `write_deal`: creates or changes a deal. Waits unless autopilot approves deal changes.\n- `propose`: drafts an email or proposes a meeting. The call itself never waits: it opens a\n  review, and approving that review sends the email or books, moves or cancels the meeting.\n- `communicate`: sends a message from a custom action. Always waits for review.\n- `schedule_meeting`: changes a calendar from a custom action. Always waits for review.\n- `external`: changes something in a connected app. Waits unless autopilot allows external\n  actions (off by default).\n- `schedule`: schedules or cancels a follow-up run. Runs unless autopilot follow-ups are turned off (on by default).\n- `plan`: submits a plan. Waits only when the workspace requires plan approval.\n- `confirm`: asks a person a question or for approval. Always waits.\n\nEven with autopilot on for deal changes or connected-app actions, a call waits when the worker's\nstated confidence is below the threshold set for it (80 by default) or when it states none.\n"
           },
           "review_type": {
             "type": "string",
@@ -18698,7 +18716,7 @@
             "properties": {
               "name": {
                 "type": "string",
-                "description": "The action's name, for example `send_email` or `schedule_meeting`."
+                "description": "The action's name, for example `create_email_draft` or `propose_meeting`."
               },
               "callId": {
                 "type": "string",
