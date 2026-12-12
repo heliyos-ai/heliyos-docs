@@ -24,7 +24,7 @@
 
 <p align="center">
   <a href="https://docs.heliyos.ai"><img alt="Docs" src="https://img.shields.io/badge/docs-docs.heliyos.ai-27251E?style=flat-square"></a>
-  <a href="https://www.npmjs.com/package/@heliyos/heliyos-mcp"><img alt="npm" src="https://img.shields.io/npm/v/@heliyos/heliyos-mcp?style=flat-square&label=%40heliyos%2Fmcp&color=EBB427"></a>
+  <a href="https://www.npmjs.com/package/@heliyos/heliyos-mcp"><img alt="npm" src="https://img.shields.io/npm/v/@heliyos/heliyos-mcp?style=flat-square&label=%40heliyos%2Fheliyos-mcp&color=EBB427"></a>
   <a href="https://docs.heliyos.ai/llms.txt"><img alt="llms.txt" src="https://img.shields.io/badge/llms.txt-available-27251E?style=flat-square"></a>
   <a href="https://mintlify.com"><img alt="Built with Mintlify" src="https://img.shields.io/badge/built%20with-Mintlify-27251E?style=flat-square"></a>
 </p>
@@ -43,7 +43,7 @@ The **Heliyos REST API** and the **Heliyos MCP server** let your systems and you
 | --- | --- |
 | [**Guides**](https://docs.heliyos.ai) | Quickstart, API keys, core concepts (objects, records, timeline, workers and review), pagination, filtering, errors, rate limits and step-by-step recipes |
 | [**API reference**](https://docs.heliyos.ai/api-reference/introduction) | 77 endpoints in 18 groups, each with its parameters, accepted values, request and response bodies, errors and a live playground |
-| [**MCP server**](https://docs.heliyos.ai/mcp/overview) | Install guides for Claude Code, Codex, Cursor, VS Code, Claude Desktop, Antigravity and any MCP client, plus all 73 tools with every input |
+| [**MCP server**](https://docs.heliyos.ai/mcp/overview) | Install guides for Claude Code, Codex, Cursor, VS Code, Claude Desktop, Antigravity and any MCP client, plus all 74 tools with every input |
 | [**Changelog**](https://docs.heliyos.ai/changelog) | New endpoints, new tools and changes |
 
 ### Try it in a minute
@@ -58,7 +58,7 @@ curl https://api-prod.heliyos.ai/v1/platform/organization \
 Or give Claude Code the MCP server:
 
 ```sh
-claude mcp add --transport stdio --env HELIYOS_API_KEY=$HELIYOS_API_KEY --scope user heliyos -- npx -y @heliyos/heliyos-mcp
+claude mcp add --transport stdio --env HELIYOS_API_KEY=$HELIYOS_API_KEY --scope user heliyos -- npx -y @heliyos/heliyos-mcp@latest
 ```
 
 See the [Quickstart](https://docs.heliyos.ai/quickstart) and [Install](https://docs.heliyos.ai/mcp/install) for every client.

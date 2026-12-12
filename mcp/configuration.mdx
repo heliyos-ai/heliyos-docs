@@ -9,6 +9,15 @@ description: "Environment variables and the tool timeout the MCP server needs."
 | --- | --- | --- | --- |
 | `HELIYOS_API_KEY` | Yes | None | Your Heliyos API key. It must start with `heliyos_`. |
 | `HELIYOS_BASE_URL` | No | `https://api-prod.heliyos.ai` | The Heliyos API to call. It must use HTTPS. |
+| `HELIYOS_MCP_UPDATE_CHECK` | No | On | `0`, `false`, `no` or `off` turns off the daily check for a newer version. It is also off when `CI` or `NO_UPDATE_NOTIFIER` is set. See [Updates](#updates). |
+
+## Updates
+
+The install commands run `@heliyos/heliyos-mcp@latest`, so restarting your client, or the Heliyos MCP server in it, starts the newest release. Plugin installs for Claude Code, Codex and Cursor also update through their marketplace.
+
+Once a day the server asks the public npm registry for the newest version number. When a newer release exists, the first tool result of the session ends with one line naming it, how to update and a link to the [changelog](/changelog), so your agent can tell you. The check runs in the background, never delays or fails a tool, and sends no key and nothing about you or your workspace.
+
+If you set the server up before this release, your command may not end in `@latest`. Change `@heliyos/heliyos-mcp` to `@heliyos/heliyos-mcp@latest` in your client's configuration so a restart picks up new releases.
 
 ## Tool timeout
 

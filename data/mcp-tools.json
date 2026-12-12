@@ -2,7 +2,7 @@
   "server": {
     "name": "heliyos",
     "title": "Heliyos",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "protocolVersion": "2025-06-18",
   "tools": [
@@ -2063,7 +2063,7 @@
     {
       "name": "heliyos_interactions_list",
       "title": "List emails and meetings",
-      "description": "Lists synced emails and meetings, newest first, optionally only those linked to one record (record_id) or of one channel. Each has its subject or title, time, AI summary and the records it is linked to. \"detailed\" adds participants and next steps; heliyos_interactions_get returns one with its full summary. Order with `sort`. Returns structuredContent {interactions:[{id, channel, title, at, summary, record_ids}], next_cursor}.",
+      "description": "Lists synced emails and meetings, newest first, optionally only those linked to one record (record_id) or of one channel. Each has its subject or title, time, AI summary and the records it is linked to. \"detailed\" adds participants, next steps and key takeaways. Meetings carry meeting_status and transcript_turns; read a transcript with heliyos_interactions_transcript. heliyos_interactions_get returns one with its full summary. Order with `sort`. Returns structuredContent {interactions:[{id, channel, title, at, summary, record_ids}], next_cursor}.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2130,7 +2130,7 @@
           },
           "response_format": {
             "default": "concise",
-            "description": "\"concise\" (default) returns subject, time and a summary cut at 300 characters; \"detailed\" returns the full summary, participants and next steps.",
+            "description": "\"concise\" (default) returns subject, time and a summary cut at 300 characters; \"detailed\" returns the full summary, participants, next steps and key takeaways.",
             "type": "string",
             "enum": [
               "concise",
@@ -2191,8 +2191,22 @@
                   }
                 },
                 "next_steps": {
-                  "description": "Detailed only.",
+                  "description": "Detailed only: the organization's own action items, one per line.",
                   "type": "string"
+                },
+                "key_takeaways": {
+                  "description": "Detailed only, meetings: the points that need attention, one per line.",
+                  "type": "string"
+                },
+                "meeting_status": {
+                  "description": "Meetings only: NOT_STARTED, IN_PROGRESS, ANALYSING, COMPLETED, RECORDING_NOT_PERMITTED, ABANDONED, ERROR or CANCELLED.",
+                  "type": "string"
+                },
+                "transcript_turns": {
+                  "description": "Meetings only: how many speaker turns the stored transcript has. Read them with heliyos_interactions_transcript.",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
                 }
               },
               "required": [
@@ -2217,7 +2231,7 @@
     {
       "name": "heliyos_interactions_get",
       "title": "Get an email or meeting",
-      "description": "Fetches one synced email thread or meeting by id (from heliyos_interactions_list or heliyos_records_timeline): subject or title, time, the AI summary, sentiment, the records it is linked to, participants and next steps. \"concise\" cuts the summary; \"detailed\" returns all of it. Returns structuredContent {interaction}.",
+      "description": "Fetches one synced email thread or meeting by id (from heliyos_interactions_list or heliyos_records_timeline): subject or title, time, the AI summary, sentiment, the records it is linked to, participants, next steps and key takeaways. A meeting also has meeting_status and transcript_turns, the number of speaker turns stored; read them with heliyos_interactions_transcript. \"concise\" cuts the summary; \"detailed\" returns all of it. Returns structuredContent {interaction}.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2229,7 +2243,7 @@
           },
           "response_format": {
             "default": "concise",
-            "description": "\"concise\" (default) returns the summary cut at 300 characters; \"detailed\" returns the full summary, participants and next steps.",
+            "description": "\"concise\" (default) returns the summary cut at 300 characters; \"detailed\" returns the full summary, participants, next steps and key takeaways.",
             "type": "string",
             "enum": [
               "concise",
@@ -2291,8 +2305,22 @@
                 }
               },
               "next_steps": {
-                "description": "Detailed only.",
+                "description": "Detailed only: the organization's own action items, one per line.",
                 "type": "string"
+              },
+              "key_takeaways": {
+                "description": "Detailed only, meetings: the points that need attention, one per line.",
+                "type": "string"
+              },
+              "meeting_status": {
+                "description": "Meetings only: NOT_STARTED, IN_PROGRESS, ANALYSING, COMPLETED, RECORDING_NOT_PERMITTED, ABANDONED, ERROR or CANCELLED.",
+                "type": "string"
+              },
+              "transcript_turns": {
+                "description": "Meetings only: how many speaker turns the stored transcript has. Read them with heliyos_interactions_transcript.",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
               }
             },
             "required": [
@@ -2306,6 +2334,147 @@
         },
         "required": [
           "interaction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "heliyos_interactions_transcript",
+      "title": "Read a meeting transcript",
+      "description": "Returns the recorded transcript of one meeting (an id from heliyos_interactions_list or heliyos_interactions_get): speaker turns in order, each with its timestamp from the start of the meeting, speaker name and what was said. A page holds as many whole turns as fit in one result, up to `limit`; nothing is cut. A turn longer than a whole page is split across pages (its `part` says which characters each page holds). Follow next_cursor until it is absent to read the whole transcript, every word exactly once. A meeting with no stored transcript returns no turns and its meeting_status. Returns structuredContent {interaction_id, title, meeting_status, total_turns, from_turn, to_turn, turns:[{turn, timestamp, speaker, dialogue, part}], next_cursor}.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "interaction_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "description": "interaction_id: a 24-character hex id."
+          },
+          "limit": {
+            "default": 500,
+            "description": "Most turns per page, 1 to 500. Default 500; a page also stops when the next turn would not fit.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "cursor": {
+            "description": "next_cursor from the previous page, unchanged. Omit to start at the first turn.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "interaction_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "interaction_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "meeting_status": {
+            "type": "string"
+          },
+          "total_turns": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Turns in the whole stored transcript."
+          },
+          "from_turn": {
+            "description": "First turn on this page.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "to_turn": {
+            "description": "Last turn on this page.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "turns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "turn": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "1-based position of the turn in the transcript."
+                },
+                "timestamp": {
+                  "description": "Minutes and seconds from the start of the meeting (MM:SS; minutes keep counting past 60).",
+                  "type": "string"
+                },
+                "speaker": {
+                  "type": "string"
+                },
+                "dialogue": {
+                  "type": "string",
+                  "description": "What was said, exactly as stored."
+                },
+                "part": {
+                  "description": "Only on a turn longer than a whole page, which is split across pages instead of cut: dialogue holds characters from_char (inclusive) to to_char (exclusive) of the turn's of_chars. The parts joined in order are the whole turn.",
+                  "type": "object",
+                  "properties": {
+                    "from_char": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "to_char": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "of_chars": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "from_char",
+                    "to_char",
+                    "of_chars"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "turn",
+                "speaker",
+                "dialogue"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_cursor": {
+            "description": "Present while turns remain after to_turn.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "interaction_id",
+          "title",
+          "total_turns",
+          "turns"
         ],
         "additionalProperties": false
       }
@@ -2803,13 +2972,18 @@
     {
       "name": "heliyos_tasks_list",
       "title": "List tasks",
-      "description": "Lists tasks, newest first, optionally only those linked to one record (record_id), in one status, or matching text. Each task shows its id, title, status, priority, due date and whether workers are running on it. Use heliyos_tasks_get for the description and links. Returns structuredContent {tasks:[{id, title, status, ...}], next_cursor}.",
+      "description": "Lists tasks, newest first, optionally only those linked to one record (record_id), assigned to one person (assignee_id), in one status, or matching text. Each task shows its id, title, status, priority, due date and whether workers are running on it. Use heliyos_tasks_get for the description and links. Returns structuredContent {tasks:[{id, title, status, ...}], next_cursor}.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "record_id": {
             "description": "Only tasks linked to this record.",
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{24}$"
+          },
+          "assignee_id": {
+            "description": "Only tasks assigned to this person: a user_id from heliyos_team_members_list.",
             "type": "string",
             "pattern": "^[0-9a-fA-F]{24}$"
           },
@@ -7998,11 +8172,11 @@
                   "type": "string"
                 },
                 "source": {
-                  "description": "Who raises it: platform, internal, nylas, recall, typeform, composio, ...",
+                  "description": "Who raises it: platform, internal, mailbox (the connected email and calendar), meetings (the meeting recorder), connector (a connected app), typeform, ...",
                   "type": "string"
                 },
                 "integration": {
-                  "description": "The connected app that delivers it, when one does (for example gmail).",
+                  "description": "The connected app that delivers it, when one does (for example Gmail).",
                   "type": "string"
                 },
                 "selects_attributes": {
@@ -8041,7 +8215,7 @@
             ]
           },
           "provider": {
-            "description": "Only one integration's actions, for example gmail or hubspot.",
+            "description": "Only one provider's tools, for example mailbox, hubspot or google-drive.",
             "type": "string",
             "minLength": 1,
             "maxLength": 100
@@ -8099,7 +8273,7 @@
                   "type": "string"
                 },
                 "provider": {
-                  "description": "action only: the integration, for example gmail, hubspot, google_drive.",
+                  "description": "Who provides it: mailbox, google-drive, onedrive or hubspot (a connected app), web or web-research (Heliyos's web research), builtin (Heliyos itself).",
                   "type": "string"
                 },
                 "action_id": {

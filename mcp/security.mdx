@@ -5,10 +5,10 @@ description: "Where your key goes, what the server sends, and how to keep access
 
 - **Your key stays on your machine.** The server reads it from its environment and sends it only to the Heliyos API (`HELIYOS_BASE_URL`), as a bearer token over HTTPS. It refuses a base URL that is not HTTPS.
 - **File uploads skip the key.** File content goes to a short-lived signed storage URL, and that request does not carry your key.
-- **No telemetry.** The server sends nothing anywhere else and keeps no logs. Diagnostics go to your client's stderr, and error messages have keys removed.
+- **No telemetry.** Besides the Heliyos API, the server makes one request: at most once a day it asks the public npm registry (`registry.npmjs.org`) for the newest version of the package. That request carries no key and nothing about you or your workspace, and `HELIYOS_MCP_UPDATE_CHECK=0` turns it off. The server keeps no logs. Diagnostics go to your client's stderr, and error messages have keys removed.
 - **Credentials never reach the model.** Every tool result is scrubbed of tokens, grant ids, API keys and key hashes before your client sees it.
 - **Rate limits.** The API allows 60 requests per minute per key and per IP address. On a `429`, the server waits for `Retry-After` and retries once.
-- **Destructive tools are marked.** Deletes and removals are annotated as destructive, and the Claude Code skill tells agents to confirm them first.
+- **Destructive tools are marked.** Deletes and removals are annotated as destructive, and the agent skills tell agents to confirm them first.
 
 ## Keep access tight
 
