@@ -26,7 +26,7 @@ const fileVars = (() => {
   );
 })();
 
-/** The variable's value, or undefined. */
+/** The variable's value, or undefined. The process environment wins over `.env.build`. */
 export const optionalEnv = (name) => process.env[name] ?? fileVars[name];
 
 /** The variable's value; exits with a clear message when it is missing. */
