@@ -4,8 +4,8 @@ contact_links:
     url: https://github.com/heliyos-ai/heliyos-mcp/issues
     about: Problems with the @heliyos/heliyos-mcp package itself go to its own repository.
   - name: Security issue
-    url: mailto:soham@heliyos.ai
+    url: mailto:support@heliyos.ai
     about: Report vulnerabilities privately by email. Please do not open a public issue.
   - name: Help with your Heliyos workspace
-    url: mailto:soham@heliyos.ai
+    url: mailto:support@heliyos.ai
     about: Questions about your account, API keys, billing or the Heliyos app.

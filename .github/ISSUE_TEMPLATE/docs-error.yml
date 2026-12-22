@@ -9,7 +9,7 @@ body:
         Thanks for helping us keep the docs accurate.
 
         **Never paste an API key, a token or customer data.** Replace them with placeholders such as `heliyos_xxx` or `Northwind Traders`.
-        For a security issue, email soham@heliyos.ai instead of opening an issue.
+        For a security issue, email support@heliyos.ai instead of opening an issue.
   - type: input
     id: page
     attributes:
