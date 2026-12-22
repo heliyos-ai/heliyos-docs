@@ -157,4 +157,4 @@ If you find a security issue in Heliyos, the API or the MCP server, email [soham
 - Bugs in the MCP server: [heliyos-ai/heliyos-mcp issues](https://github.com/heliyos-ai/heliyos-mcp/issues)
 - Mistakes in these docs: [open an issue](https://github.com/heliyos-ai/heliyos-docs/issues/new/choose)
 
-Heliyos is in closed beta. [Join the waitlist](https://www.heliyos.ai).
+Plans start at $29 a month with unlimited users. See [pricing](https://www.heliyos.ai/pricing) or [book a demo](https://www.heliyos.ai).

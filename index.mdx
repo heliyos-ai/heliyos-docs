@@ -7,11 +7,18 @@ mode: "wide"
 ---
 
 <div className="hy-hero">
-  <p className="hy-eyebrow">DEVELOPER DOCS</p>
-  <h1 className="hy-display">Knows every customer relationship.<br /><em>Does the work around it.</em></h1>
-  <p className="hy-lede">
-    Heliyos is the AI operating system for revenue: one self-updating unified memory of every customer relationship and how you sell, with AI workers that act the moment something changes, from a new account worth pursuing to a deal going quiet, and see the work through. The REST API and the MCP server let your systems and your AI agents read and change it, while your team approves what goes out.
-  </p>
+  <div className="hy-hero-copy">
+    <p className="hy-eyebrow">DEVELOPER DOCS</p>
+    <p className="hy-tagline">The AI operating system for revenue</p>
+    <h1 className="hy-display">Knows every customer. <em>Finishes the work around it.</em></h1>
+    <p className="hy-lede">
+      Heliyos is the AI operating system for revenue: one self-updating unified memory of every customer relationship and how you sell, with AI workers that act the moment something changes, from a new account worth pursuing to a deal going quiet, and see the work through. The REST API and the MCP server let your systems and your AI agents read and change it, while your team approves what goes out.
+    </p>
+    <div className="hy-hero-actions">
+      <a className="hy-cta hy-cta-sun" href="/quickstart">Make your first request</a>
+      <a className="hy-cta hy-cta-glass" href="/mcp/install">Install the MCP server</a>
+    </div>
+  </div>
 </div>
 
 ## What Heliyos is
@@ -106,7 +113,7 @@ AI agent ──MCP (stdio)──► @heliyos/heliyos-mcp               Scouts, w
     60 requests per minute per API key. Every response says how many requests are left, and a `429` response says when to retry. See [Rate limits](/api-reference/rate-limits).
   </Accordion>
   <Accordion title="How is Heliyos priced?">
-    Heliyos is priced by usage, with no seats. Runs of custom workers and some features use credits, which you can read with [List credit usage](/api-reference/workspace/list-credit-usage). Heliyos is in closed beta. [Join the waitlist](https://www.heliyos.ai).
+    Every plan has unlimited users and you pay for the work done. Starter is $29 a month, Pro $99, Team $300 and Business $1,000, or 20% less billed yearly. Each plan includes monthly credits for the work AI workers do, and credit packs add more on any plan. Plans also set how many AI workers and records a workspace can hold. Read what your workspace has used with [List credit usage](/api-reference/workspace/list-credit-usage). See [pricing](https://www.heliyos.ai/pricing) for the full plans, or [book a demo](https://www.heliyos.ai) to get started.
   </Accordion>
   <Accordion title="Where do I get help?">
     Email [soham@heliyos.ai](mailto:soham@heliyos.ai), or open an issue on [GitHub](https://github.com/heliyos-ai/heliyos-mcp/issues) for the MCP server.

@@ -13,7 +13,7 @@
     "dark": "/logo/dark.png",
     "href": "https://www.heliyos.ai"
   },
-  "favicon": "/favicon.png",
+  "favicon": "/favicon.svg",
   "appearance": {
     "default": "system",
     "strict": false
@@ -66,7 +66,7 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Join waitlist",
+      "label": "Get started",
       "href": "https://www.heliyos.ai"
     }
   },
@@ -434,12 +434,12 @@
       "og:site_name": "Heliyos",
       "og:locale": "en_US",
       "og:type": "website",
-      "og:image": "https://www.heliyos.ai/assets/social-preview-2026-10-28.jpeg",
+      "og:image": "https://www.heliyos.ai/assets/social-preview-2026-12-21.jpg",
       "og:image:width": "1200",
       "og:image:height": "630",
       "og:image:alt": "Heliyos: The AI operating system for revenue",
       "twitter:card": "summary_large_image",
-      "twitter:image": "https://www.heliyos.ai/assets/social-preview-2026-10-28.jpeg",
+      "twitter:image": "https://www.heliyos.ai/assets/social-preview-2026-12-21.jpg",
       "twitter:image:alt": "Heliyos: The AI operating system for revenue",
       "keywords": "Heliyos API, Heliyos MCP server, AI operating system for revenue, AI workers, customer memory, CRM API, MCP server for sales",
       "canonical": "https://docs.heliyos.ai"
