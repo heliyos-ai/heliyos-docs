@@ -162,7 +162,7 @@ const doc = {
     description:
       "The REST API for Heliyos, the AI operating system for revenue. Every request is scoped to the workspace that owns the API key. " +
       "Responses are JSON in a `{ meta, data }` envelope; errors use `{ message, error: { code, message, details } }`.",
-    contact: { name: "Heliyos support", email: "soham@heliyos.ai", url: "https://www.heliyos.ai" },
+    contact: { name: "Heliyos support", email: "support@heliyos.ai", url: "https://www.heliyos.ai" },
   },
   servers: [{ url: "https://api-prod.heliyos.ai", description: "Production" }],
   security: [{ bearerAuth: [] }],

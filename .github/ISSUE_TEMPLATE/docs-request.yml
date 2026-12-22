@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Tell us what you are trying to build and where the docs left you stuck.
-        To ask for a new endpoint or MCP tool, rather than docs for an existing one, email soham@heliyos.ai.
+        To ask for a new endpoint or MCP tool, rather than docs for an existing one, email support@heliyos.ai.
   - type: dropdown
     id: kind
     attributes:

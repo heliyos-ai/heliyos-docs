@@ -149,11 +149,11 @@ The full guide is [`overlay/AUTHORING.md`](overlay/AUTHORING.md).
 
 This repository is public. Never commit API keys, `.env` files or customer data: the pre-commit hook and `npm run check:docs` block them, and `.gitignore` excludes env files.
 
-If you find a security issue in Heliyos, the API or the MCP server, email [soham@heliyos.ai](mailto:soham@heliyos.ai) instead of opening a public issue.
+If you find a security issue in Heliyos, the API or the MCP server, email [support@heliyos.ai](mailto:support@heliyos.ai) instead of opening a public issue.
 
 ## Support
 
-- Questions about Heliyos or your workspace: [soham@heliyos.ai](mailto:soham@heliyos.ai)
+- Questions about Heliyos or your workspace: [support@heliyos.ai](mailto:support@heliyos.ai)
 - Bugs in the MCP server: [heliyos-ai/heliyos-mcp issues](https://github.com/heliyos-ai/heliyos-mcp/issues)
 - Mistakes in these docs: [open an issue](https://github.com/heliyos-ai/heliyos-docs/issues/new/choose)
 
