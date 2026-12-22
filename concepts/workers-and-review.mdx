@@ -39,7 +39,7 @@ Consequential actions wait for approval. Emails and meetings always do: a worker
 
 ## Credits
 
-Runs that call custom workers use credits. Built-in workers and the planning step are free. Check usage with [List credit usage](/api-reference/workspace/list-credit-usage). When the workspace is out of credits, starting a task run answers `409 CONFLICT`.
+Work that workers do can use credits from your plan. Every finished run shows the credits it used, and [List credit usage](/api-reference/workspace/list-credit-usage) returns every charge. What each kind of work costs is on the [pricing page](https://www.heliyos.ai/pricing). Your plan also sets how many AI workers and records the workspace can hold. When the workspace is out of credits, starting a task run answers `409 CONFLICT`.
 
 <Warning>
   Starting a run makes workers act in your workspace. Start with review on for deal changes, and turn on autopilot for them only after you trust a worker with them. Emails and meetings always wait for a person.

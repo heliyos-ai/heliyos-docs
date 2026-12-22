@@ -11,7 +11,7 @@ Heliyos is the AI operating system for revenue: one self-updating unified memory
 - AI workers: Taylor (AI account executive: follow-ups, proposals, scheduling) and Parker (AI platform admin: updates company, people and deal records after every email and meeting). Custom workers take any role described in plain words.
 - Control: every important worker action (an outbound email, a deal stage change, sharing a file) waits in Reviews with its evidence and reasoning until a person approves it, unless the workspace's autopilot settings allow it.
 - Product surfaces: Watchlist, Reviews, Inbox (Gmail, Outlook, LinkedIn), Tasks, Meetings (recording and transcription), Ask Heliyos (chat), Knowledge, Scouts (signal monitoring), AI research columns and enrichment.
-- Pricing: usage-based, no seats. Status: closed beta with a waitlist at https://www.heliyos.ai.
+- Pricing: unlimited users on every plan, priced on the work performed. Starter $29, Pro $99, Team $300 and Business $1,000 a month, or 20% less billed yearly, each with monthly credits for AI workers; credit packs on any plan; Enterprise by annual credit pool. Full pricing: https://www.heliyos.ai/pricing. To start: book a demo at https://www.heliyos.ai.
 - Canonical spelling: Heliyos (not Helios). Website: https://www.heliyos.ai. Docs: https://docs.heliyos.ai. Contact: soham@heliyos.ai.
 
 ## API and MCP facts
