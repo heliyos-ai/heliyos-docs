@@ -82,8 +82,9 @@ body { background: var(--hy-canvas) !important; color: var(--hy-text); }
 }
 .prose a:not([class]):hover { text-decoration-color: var(--hy-text); }
 
-/* Icons are graphite Hugeicons; flip them on the graphite field. */
-img[src^="/icons/"] { filter: var(--hy-icon-filter); }
+/* Icons are graphite Hugeicons; flip them on the graphite field. Match "/icons/" anywhere in the address: the published
+   site serves them from Mintlify's CDN, only `mint dev` serves them from /icons/. */
+img[src*="/icons/"] { filter: var(--hy-icon-filter); }
 
 /* ------------------------------------------------------------------ navigation */
 /* Tabs: muted labels, graphite and semibold when active, with a sun-deep underline. */
@@ -103,7 +104,7 @@ img[src^="/icons/"] { filter: var(--hy-icon-filter); }
   font-weight: 600;
   text-shadow: none !important;
 }
-#sidebar-content a[aria-current="page"] img[src^="/icons/"] { filter: none; }
+#sidebar-content a[aria-current="page"] img[src*="/icons/"] { filter: none; }
 /* The method pill inside the selected item: ink pill with sun text. */
 #sidebar-content a[aria-current="page"] [class*="bg-[#"] { background: var(--hy-ink) !important; color: var(--hy-sun) !important; box-shadow: none; }
 
